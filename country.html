@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Study Abroad | Impact Overseas Dreams</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --navy: #0d1f3c; --navy2: #1a3560;
+      --gold: #b8892a; --gold2: #d4a843; --goldbg: #f9f1e0;
+      --white: #ffffff; --off: #f4f6fb; --gray: #6b7a99;
+      --lightgray: #e0e6f0; --text: #0d1f3c;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Montserrat', Arial, sans-serif; background: #f4f6fb; color: var(--text); overflow-x: hidden; }
+
+    /* NAV */
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 16px 5%; background: rgba(255,255,255,0.94); backdrop-filter: blur(16px); border-bottom: 1px solid rgba(13,31,60,0.07); box-shadow: 0 2px 20px rgba(13,31,60,0.06); }
+    .nav-logo { font-size: 1.1rem; font-weight: 900; color: var(--navy); letter-spacing: -0.3px; cursor: pointer; }
+    .nav-logo span { color: var(--gold); }
+    .nav-back { display: flex; align-items: center; gap: 8px; color: var(--gray); text-decoration: none; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; transition: color 0.3s; }
+    .nav-back:hover { color: var(--navy); }
+    .nav-cta { background: var(--navy); color: white; padding: 10px 22px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; text-decoration: none; letter-spacing: 0.5px; transition: all 0.3s; }
+    .nav-cta:hover { background: var(--navy2); }
+
+    /* HERO */
+    .hero { min-height: 60vh; display: flex; align-items: center; padding: 120px 5% 70px; position: relative; overflow: hidden; }
+    .hero-waves { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; }
+    .hero-inner { max-width: 1200px; margin: 0 auto; width: 100%; position: relative; z-index: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+    .hero-tag { display: inline-flex; align-items: center; gap: 8px; background: var(--goldbg); border: 1.5px solid rgba(184,137,42,0.3); padding: 7px 16px; border-radius: 30px; font-size: 0.68rem; color: var(--gold); letter-spacing: 1.5px; text-transform: uppercase; font-weight: 800; margin-bottom: 18px; }
+    .country-flag-big { font-size: 3.5rem; margin-bottom: 16px; display: block; }
+    .hero h1 { font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 900; line-height: 1.12; color: var(--navy); margin-bottom: 16px; letter-spacing: -1.5px; }
+    .hero h1 em { font-style: normal; color: var(--gold); }
+    .hero p { color: var(--gray); font-size: 0.97rem; font-weight: 500; line-height: 1.75; max-width: 480px; margin-bottom: 30px; }
+    .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+    .btn-primary { background: var(--navy); color: white; padding: 13px 26px; border-radius: 8px; font-weight: 800; font-size: 0.85rem; text-decoration: none; transition: all 0.3s; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 6px 24px rgba(13,31,60,0.2); }
+    .btn-primary:hover { background: var(--navy2); transform: translateY(-3px); }
+    .btn-secondary { border: 2px solid var(--navy); color: var(--navy); padding: 11px 26px; border-radius: 8px; font-weight: 800; font-size: 0.85rem; text-decoration: none; transition: all 0.3s; }
+    .btn-secondary:hover { background: var(--navy); color: white; }
+
+    /* QUICK STATS CARD */
+    .stats-card { background: white; border: 1px solid var(--lightgray); border-radius: 20px; padding: 32px; box-shadow: 0 20px 60px rgba(13,31,60,0.1); position: relative; overflow: hidden; }
+    .stats-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, var(--navy), var(--gold)); }
+    .stats-card-title { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 2px; color: var(--gold); font-weight: 800; margin-bottom: 20px; }
+    .quick-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .qs-box { background: var(--off); border-radius: 10px; padding: 16px; border: 1px solid var(--lightgray); text-align: center; }
+    .qs-num { font-size: 1.4rem; color: var(--navy); font-weight: 900; letter-spacing: -0.5px; }
+    .qs-label { font-size: 0.68rem; color: var(--gray); margin-top: 3px; font-weight: 600; }
+
+    /* SECTIONS */
+    .section-wrap { max-width: 1200px; margin: 0 auto; padding: 80px 5%; }
+    .section-tag { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 2.5px; color: var(--gold); font-weight: 800; margin-bottom: 10px; }
+    .section-title { font-size: clamp(1.6rem, 2.5vw, 2.2rem); font-weight: 900; margin-bottom: 14px; line-height: 1.18; color: var(--navy); letter-spacing: -0.8px; }
+    .section-sub { color: var(--gray); font-size: 0.92rem; line-height: 1.75; max-width: 520px; font-weight: 500; margin-bottom: 40px; }
+
+    /* BENEFITS */
+    .benefits-bg { background: white; }
+    .benefits-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+    .benefit-card { background: var(--off); border: 1.5px solid var(--lightgray); border-radius: 14px; padding: 26px 22px; transition: all 0.3s; }
+    .benefit-card:hover { border-color: var(--gold); transform: translateY(-4px); box-shadow: 0 12px 36px rgba(13,31,60,0.09); background: white; }
+    .benefit-icon { font-size: 1.8rem; margin-bottom: 12px; display: block; }
+    .benefit-title { font-size: 0.95rem; font-weight: 800; color: var(--navy); margin-bottom: 8px; letter-spacing: -0.2px; }
+    .benefit-text { color: var(--gray); font-size: 0.8rem; line-height: 1.65; font-weight: 500; }
+
+    /* REQUIREMENTS */
+    .req-bg { background: var(--off); }
+    .req-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+    .req-card { background: white; border: 1.5px solid var(--lightgray); border-radius: 12px; padding: 22px 18px; text-align: center; transition: all 0.3s; }
+    .req-card:hover { border-color: var(--navy); }
+    .req-icon { font-size: 1.6rem; margin-bottom: 10px; display: block; }
+    .req-title { font-weight: 800; font-size: 0.88rem; color: var(--navy); margin-bottom: 6px; }
+    .req-val { color: var(--gold); font-size: 0.95rem; font-weight: 900; }
+    .req-note { color: var(--gray); font-size: 0.73rem; margin-top: 4px; font-weight: 500; }
+
+    /* TOP UNIS */
+    .unis-bg { background: var(--navy); }
+    .unis-bg .section-title { color: white; }
+    .unis-bg .section-sub { color: rgba(255,255,255,0.55); }
+    .unis-bg .section-tag { color: var(--gold2); }
+    .unis-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+    .uni-card { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 22px 18px; transition: all 0.3s; }
+    .uni-card:hover { border-color: var(--gold2); background: rgba(255,255,255,0.1); }
+    .uni-rank { font-size: 0.68rem; color: var(--gold2); font-weight: 800; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 6px; }
+    .uni-name { font-weight: 800; font-size: 0.92rem; color: white; margin-bottom: 4px; }
+    .uni-loc { color: rgba(255,255,255,0.45); font-size: 0.75rem; font-weight: 500; }
+
+    /* COST TABLE */
+    .cost-bg { background: white; }
+    .cost-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+    .cost-card { background: var(--off); border: 1.5px solid var(--lightgray); border-radius: 12px; padding: 24px 18px; text-align: center; transition: all 0.3s; }
+    .cost-card:hover { border-color: var(--gold); }
+    .cost-icon { font-size: 1.8rem; margin-bottom: 10px; display: block; }
+    .cost-title { font-weight: 800; font-size: 0.82rem; color: var(--gray); text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 8px; }
+    .cost-val { font-size: 1.1rem; font-weight: 900; color: var(--navy); letter-spacing: -0.3px; }
+    .cost-note { color: var(--gray); font-size: 0.72rem; margin-top: 4px; font-weight: 500; }
+
+    /* CTA STRIP */
+    .cta-strip { background: var(--navy); padding: 60px 5%; text-align: center; }
+    .cta-strip h2 { font-size: clamp(1.5rem, 2.5vw, 2rem); font-weight: 900; color: white; margin-bottom: 12px; letter-spacing: -0.5px; }
+    .cta-strip p { color: rgba(255,255,255,0.55); font-size: 0.92rem; font-weight: 500; margin-bottom: 30px; }
+    .cta-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+    .cta-btn-w { background: white; color: var(--navy); padding: 13px 28px; border-radius: 8px; font-weight: 800; font-size: 0.88rem; text-decoration: none; transition: all 0.3s; }
+    .cta-btn-w:hover { background: var(--goldbg); }
+    .cta-btn-o { border: 2px solid rgba(255,255,255,0.3); color: white; padding: 11px 28px; border-radius: 8px; font-weight: 800; font-size: 0.88rem; text-decoration: none; transition: all 0.3s; }
+    .cta-btn-o:hover { background: rgba(255,255,255,0.1); }
+
+    /* FOOTER */
+    footer { background: #060e1c; padding: 36px 5%; border-top: 1px solid rgba(255,255,255,0.06); }
+    .footer-inner { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 20px; }
+    .footer-logo { font-size: 1rem; color: white; font-weight: 900; }
+    .footer-logo span { color: var(--gold2); }
+    .footer-copy { color: rgba(255,255,255,0.3); font-size: 0.75rem; font-weight: 500; }
+
+    .wa-float { position: fixed; bottom: 28px; right: 28px; z-index: 999; background: #25D366; color: white; width: 56px; height: 56px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.6rem; text-decoration: none; box-shadow: 0 4px 24px rgba(37,211,102,0.45); transition: transform 0.3s; }
+    .wa-float:hover { transform: scale(1.12); }
+
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+    .fade-in { animation: fadeUp 0.6s ease forwards; opacity: 0; }
+    .fade-in:nth-child(1) { animation-delay: 0.1s; }
+    .fade-in:nth-child(2) { animation-delay: 0.22s; }
+    .fade-in:nth-child(3) { animation-delay: 0.34s; }
+
+    @media (max-width: 768px) {
+      .hero-inner { grid-template-columns: 1fr; }
+      .nav-back span { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo" onclick="window.location.href='index.html'">Impact <span>Overseas</span> Dreams</div>
+  <a href="index.html" class="nav-back">← <span>Back to Home</span></a>
+  <a href="index.html#contact" class="nav-cta">Free Counselling</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero" id="hero">
+  <svg class="hero-waves" viewBox="0 0 1440 600" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+    <rect width="1440" height="600" fill="#eef2fc"/>
+    <path d="M0,150 C180,100 360,200 540,150 C720,100 900,200 1080,150 C1260,100 1380,170 1440,140 L1440,0 L0,0 Z" fill="white" opacity="0.7"/>
+    <path d="M0,350 C200,290 400,410 600,350 C800,290 1000,410 1200,350 C1320,310 1400,370 1440,340 L1440,600 L0,600 Z" fill="#dde5f7" opacity="0.4"/>
+    <path d="M0,500 C300,450 600,540 900,490 C1100,460 1300,510 1440,480 L1440,600 L0,600 Z" fill="#e8d9b8" opacity="0.25"/>
+    <ellipse cx="1100" cy="150" rx="300" ry="200" fill="#cfdaf7" opacity="0.2"/>
+  </svg>
+  <div class="hero-inner">
+    <div>
+      <div class="hero-tag fade-in" id="hero-tag">Study Destination</div>
+      <span class="country-flag-big fade-in" id="hero-flag">🌍</span>
+      <h1 class="fade-in">Study in <em id="hero-country">Loading...</em></h1>
+      <p class="fade-in" id="hero-desc">Loading country information...</p>
+      <div class="hero-btns fade-in">
+        <a href="index.html#contact" class="btn-primary">📞 Free Counselling</a>
+        <a href="index.html#contact" class="btn-secondary">Apply Now →</a>
+      </div>
+    </div>
+    <div class="stats-card fade-in">
+      <div class="stats-card-title">Quick Facts</div>
+      <div class="quick-stats" id="quick-stats"></div>
+    </div>
+  </div>
+</div>
+
+<!-- BENEFITS -->
+<div class="benefits-bg">
+  <div class="section-wrap">
+    <div class="section-tag">Why Choose This Country</div>
+    <div class="section-title" id="benefits-title">Top Benefits</div>
+    <div class="section-sub" id="benefits-sub">Discover why thousands of Indian students choose this destination every year.</div>
+    <div class="benefits-grid" id="benefits-grid"></div>
+  </div>
+</div>
+
+<!-- REQUIREMENTS -->
+<div class="req-bg">
+  <div class="section-wrap">
+    <div class="section-tag">Eligibility Requirements</div>
+    <div class="section-title">What You Need</div>
+    <div class="section-sub">Basic requirements to apply for a student visa to this country.</div>
+    <div class="req-grid" id="req-grid"></div>
+  </div>
+</div>
+
+<!-- TOP UNIVERSITIES -->
+<div class="unis-bg">
+  <div class="section-wrap">
+    <div class="section-tag">Top Institutions</div>
+    <div class="section-title" id="unis-title">Popular Universities</div>
+    <div class="section-sub" id="unis-sub">Some of the top universities where our students have been accepted.</div>
+    <div class="unis-grid" id="unis-grid"></div>
+  </div>
+</div>
+
+<!-- COST -->
+<div class="cost-bg">
+  <div class="section-wrap">
+    <div class="section-tag">Cost of Living & Studies</div>
+    <div class="section-title">Financial Overview</div>
+    <div class="section-sub">Approximate costs to help you plan your budget before applying.</div>
+    <div class="cost-grid" id="cost-grid"></div>
+  </div>
+</div>
+
+<!-- CTA -->
+<div class="cta-strip">
+  <h2 id="cta-title">Ready to Study Abroad?</h2>
+  <p>Talk to our experts today — free counselling, no obligation.</p>
+  <div class="cta-btns">
+    <a href="index.html#contact" class="cta-btn-w">📩 Book Free Session</a>
+    <a href="https://wa.me/919817846570" class="cta-btn-o">💬 WhatsApp Us</a>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">Impact <span>Overseas</span> Dreams</div>
+    <div class="footer-copy">© 2025 Impact Overseas Dreams, Kaithal. All rights reserved.</div>
+  </div>
+</footer>
+
+<a href="https://wa.me/919817846570" class="wa-float" target="_blank">💬</a>
+
+<script>
+const countries = {
+  canada: {
+    name: "Canada", flag: "🇨🇦",
+    tag: "Most Popular Destination",
+    desc: "Canada is the #1 choice for Indian students — world-class education, post-study work permit, and a clear pathway to permanent residency.",
+    stats: [
+      { num: "6+ Lakh", label: "Indian Students" },
+      { num: "3 Years", label: "Post-Study Work Permit" },
+      { num: "Top 10", label: "Global Education Rank" },
+      { num: "PR Pathway", label: "After Graduation" }
+    ],
+    benefits: [
+      { icon: "🎓", title: "World-Class Universities", text: "Universities like University of Toronto, McGill, UBC are ranked among top 50 globally with cutting-edge research facilities." },
+      { icon: "💼", title: "Post-Study Work Permit (PGWP)", text: "Get a work permit for up to 3 years after graduation — start earning while building your career in Canada." },
+      { icon: "🏡", title: "PR Pathway", text: "Canada's Express Entry and Provincial Nominee Program give a direct path to permanent residency for students." },
+      { icon: "💰", title: "Affordable Tuition", text: "Compared to USA and UK, Canadian universities offer high quality education at relatively lower tuition fees." },
+      { icon: "🌍", title: "Multicultural Society", text: "Canada is one of the most diverse countries in the world — Indians feel extremely welcome and comfortable." },
+      { icon: "🏥", title: "Free Healthcare", text: "Students get access to Canada's public healthcare system, significantly reducing living expenses." }
+    ],
+    requirements: [
+      { icon: "📝", title: "IELTS Score", val: "6.0 – 6.5", note: "Overall band required" },
+      { icon: "🎓", title: "Qualification", val: "12th / Graduation", note: "Depending on program" },
+      { icon: "💵", title: "Funds Required", val: "₹10-15 Lakh", note: "Bank statement proof" },
+      { icon: "📋", title: "SOP / LOR", val: "Required", note: "Statement of Purpose" },
+      { icon: "🩺", title: "Medical Test", val: "Required", note: "Panel physician" },
+      { icon: "⏱️", title: "Visa Processing", val: "8-12 Weeks", note: "Average processing time" }
+    ],
+    universities: [
+      { rank: "#1 in Canada", name: "University of Toronto", loc: "Toronto, Ontario" },
+      { rank: "#2 in Canada", name: "UBC Vancouver", loc: "British Columbia" },
+      { rank: "#3 in Canada", name: "McGill University", loc: "Montreal, Quebec" },
+      { rank: "Top Ranked", name: "McMaster University", loc: "Hamilton, Ontario" },
+      { rank: "Top Ranked", name: "University of Waterloo", loc: "Waterloo, Ontario" },
+      { rank: "Top Ranked", name: "Western University", loc: "London, Ontario" }
+    ],
+    costs: [
+      { icon: "📚", title: "Tuition Fees", val: "₹8-20 Lakh/year", note: "Varies by program" },
+      { icon: "🏠", title: "Accommodation", val: "₹4-8 Lakh/year", note: "On/off campus" },
+      { icon: "🍽️", title: "Food & Living", val: "₹2-4 Lakh/year", note: "Approximate" },
+      { icon: "✈️", title: "Flight Cost", val: "₹50,000-80,000", note: "Return ticket" }
+    ],
+    ctaTitle: "Ready to Move to Canada?"
+  },
+  australia: {
+    name: "Australia", flag: "🇦🇺",
+    tag: "2nd Most Popular Destination",
+    desc: "Australia offers world-class universities, a vibrant lifestyle, and one of the most generous post-study work rights for international students.",
+    stats: [
+      { num: "1 Lakh+", label: "Indian Students" },
+      { num: "2-4 Years", label: "Post-Study Work" },
+      { num: "Top 30", label: "Global Universities" },
+      { num: "PR Friendly", label: "Immigration Policy" }
+    ],
+    benefits: [
+      { icon: "🏖️", title: "Amazing Lifestyle", text: "Beautiful beaches, vibrant cities, and outdoor culture make Australia one of the best places to live and study." },
+      { icon: "💼", title: "Post-Study Work Rights", text: "Get 2-4 years of work rights after graduation depending on your qualification level and location of study." },
+      { icon: "🔬", title: "Research Excellence", text: "Australia has 7 of the world's top 100 universities, with strong focus on research and innovation." },
+      { icon: "🏥", title: "OSHC Healthcare", text: "Overseas Student Health Cover is mandatory but comprehensive — your health is well taken care of." },
+      { icon: "💰", title: "Work While Studying", text: "Students can work up to 48 hours per fortnight during semester — earn while you learn." },
+      { icon: "🌏", title: "Close to India", text: "Shorter flight time and similar time zones compared to USA/UK — easier to stay connected with family." }
+    ],
+    requirements: [
+      { icon: "📝", title: "IELTS Score", val: "6.0 – 6.5", note: "Some courses need 7.0" },
+      { icon: "🎓", title: "Qualification", val: "12th / Graduation", note: "Depending on program" },
+      { icon: "💵", title: "Funds Required", val: "₹8-12 Lakh", note: "Bank statement proof" },
+      { icon: "📋", title: "GTE Statement", val: "Required", note: "Genuine Temp. Entrant" },
+      { icon: "🩺", title: "Medical Test", val: "Required", note: "Chest X-ray included" },
+      { icon: "⏱️", title: "Visa Processing", val: "4-6 Weeks", note: "Subclass 500 visa" }
+    ],
+    universities: [
+      { rank: "#1 in Australia", name: "University of Melbourne", loc: "Melbourne, VIC" },
+      { rank: "#2 in Australia", name: "Australian National Univ.", loc: "Canberra, ACT" },
+      { rank: "#3 in Australia", name: "University of Sydney", loc: "Sydney, NSW" },
+      { rank: "Top Ranked", name: "University of Queensland", loc: "Brisbane, QLD" },
+      { rank: "Top Ranked", name: "Monash University", loc: "Melbourne, VIC" },
+      { rank: "Top Ranked", name: "UNSW Sydney", loc: "Sydney, NSW" }
+    ],
+    costs: [
+      { icon: "📚", title: "Tuition Fees", val: "₹10-22 Lakh/year", note: "Varies by program" },
+      { icon: "🏠", title: "Accommodation", val: "₹5-9 Lakh/year", note: "On/off campus" },
+      { icon: "🍽️", title: "Food & Living", val: "₹3-5 Lakh/year", note: "Approximate" },
+      { icon: "✈️", title: "Flight Cost", val: "₹40,000-70,000", note: "Return ticket" }
+    ],
+    ctaTitle: "Ready to Study in Australia?"
+  },
+  uk: {
+    name: "United Kingdom", flag: "🇬🇧",
+    tag: "Prestigious Education Hub",
+    desc: "The UK is home to some of the oldest and most prestigious universities in the world. A UK degree is globally recognized and highly respected.",
+    stats: [
+      { num: "1.5 Lakh+", label: "Indian Students" },
+      { num: "2 Years", label: "Post-Study Work" },
+      { num: "Oxford/Cambridge", label: "World's Best Unis" },
+      { num: "1-2 Years", label: "Masters Duration" }
+    ],
+    benefits: [
+      { icon: "🏛️", title: "Prestigious Degrees", text: "A degree from Oxford, Cambridge, or Imperial College carries immense value globally and opens top doors worldwide." },
+      { icon: "⚡", title: "Shorter Duration", text: "UK bachelor's is 3 years and master's is just 1 year — save time and money compared to other countries." },
+      { icon: "💼", title: "Graduate Route Visa", text: "Stay and work in the UK for 2 years after graduation (3 years for PhD) — explore career opportunities." },
+      { icon: "🌍", title: "Global Network", text: "The UK's alumni network spans the entire globe — your connections from here will last a lifetime." },
+      { icon: "🎭", title: "Rich Culture", text: "Experience world-class museums, history, arts, and sports while studying in one of Europe's most exciting countries." },
+      { icon: "🤝", title: "Indian Community", text: "Large and well-established Indian community across major UK cities — you'll never feel far from home." }
+    ],
+    requirements: [
+      { icon: "📝", title: "IELTS Score", val: "6.0 – 7.0", note: "Varies by university" },
+      { icon: "🎓", title: "Qualification", val: "12th / Graduation", note: "With strong academics" },
+      { icon: "💵", title: "Funds Required", val: "₹12-18 Lakh", note: "Bank statement proof" },
+      { icon: "📋", title: "SOP Required", val: "Personal Statement", note: "Very important for UK" },
+      { icon: "🩺", title: "IHS Surcharge", val: "Required", note: "Healthcare surcharge" },
+      { icon: "⏱️", title: "Visa Processing", val: "3-8 Weeks", note: "Student visa (Tier 4)" }
+    ],
+    universities: [
+      { rank: "#1 Globally", name: "University of Oxford", loc: "Oxford, England" },
+      { rank: "#3 Globally", name: "University of Cambridge", loc: "Cambridge, England" },
+      { rank: "Top 10", name: "Imperial College London", loc: "London, England" },
+      { rank: "Top 10", name: "UCL London", loc: "London, England" },
+      { rank: "Top 20", name: "University of Edinburgh", loc: "Edinburgh, Scotland" },
+      { rank: "Top 30", name: "University of Manchester", loc: "Manchester, England" }
+    ],
+    costs: [
+      { icon: "📚", title: "Tuition Fees", val: "₹12-25 Lakh/year", note: "Varies by program" },
+      { icon: "🏠", title: "Accommodation", val: "₹6-12 Lakh/year", note: "London is expensive" },
+      { icon: "🍽️", title: "Food & Living", val: "₹3-6 Lakh/year", note: "London costs more" },
+      { icon: "✈️", title: "Flight Cost", val: "₹30,000-60,000", note: "Return ticket" }
+    ],
+    ctaTitle: "Ready to Study in the UK?"
+  },
+  usa: {
+    name: "USA", flag: "🇺🇸",
+    tag: "Land of Opportunities",
+    desc: "The USA has the world's largest number of top-ranked universities and is home to Silicon Valley, Wall Street, and endless career opportunities.",
+    stats: [
+      { num: "2.5 Lakh+", label: "Indian Students" },
+      { num: "OPT 3 Years", label: "STEM Work Permit" },
+      { num: "#1", label: "Global Research Hub" },
+      { num: "H1-B Visa", label: "Work After Studies" }
+    ],
+    benefits: [
+      { icon: "🏆", title: "World's Top Universities", text: "Harvard, MIT, Stanford — the USA has the highest number of top-ranked universities in the entire world." },
+      { icon: "💡", title: "Research & Innovation", text: "Unmatched research funding, labs, and innovation ecosystem. Best place for STEM and tech careers." },
+      { icon: "💼", title: "OPT & STEM OPT", text: "Work in the USA for 1 year after graduation, extendable to 3 years for STEM graduates via OPT extension." },
+      { icon: "🌐", title: "Networking Capital", text: "Build connections with industry leaders in Silicon Valley, NYC, and other global business hubs." },
+      { icon: "🎓", title: "Flexible Education", text: "Choose your major, switch courses, take minors — the US education system is extremely flexible." },
+      { icon: "💰", title: "Scholarships Available", text: "Many US universities offer merit-based scholarships and financial aid to outstanding international students." }
+    ],
+    requirements: [
+      { icon: "📝", title: "IELTS/TOEFL", val: "6.5+ / 90+", note: "University dependent" },
+      { icon: "📊", title: "GRE/GMAT", val: "Required for PG", note: "Graduate programs" },
+      { icon: "💵", title: "Funds Required", val: "₹20-30 Lakh", note: "Bank statement proof" },
+      { icon: "📋", title: "SOP + LOR", val: "Very Important", note: "2-3 LORs needed" },
+      { icon: "🩺", title: "Medical / Visa", val: "F-1 Student Visa", note: "SEVIS fee required" },
+      { icon: "⏱️", title: "Visa Processing", val: "2-6 Weeks", note: "F-1 visa interview" }
+    ],
+    universities: [
+      { rank: "#1 Globally", name: "MIT", loc: "Cambridge, Massachusetts" },
+      { rank: "#2 Globally", name: "Harvard University", loc: "Cambridge, Massachusetts" },
+      { rank: "Top 5", name: "Stanford University", loc: "Stanford, California" },
+      { rank: "Top 10", name: "Caltech", loc: "Pasadena, California" },
+      { rank: "Top 20", name: "University of Chicago", loc: "Chicago, Illinois" },
+      { rank: "Top 30", name: "NYU", loc: "New York, New York" }
+    ],
+    costs: [
+      { icon: "📚", title: "Tuition Fees", val: "₹20-40 Lakh/year", note: "Varies heavily" },
+      { icon: "🏠", title: "Accommodation", val: "₹7-14 Lakh/year", note: "City dependent" },
+      { icon: "🍽️", title: "Food & Living", val: "₹4-8 Lakh/year", note: "Approximate" },
+      { icon: "✈️", title: "Flight Cost", val: "₹50,000-1 Lakh", note: "Return ticket" }
+    ],
+    ctaTitle: "Ready to Study in the USA?"
+  },
+  germany: {
+    name: "Germany", flag: "🇩🇪",
+    tag: "Free Education for All",
+    desc: "Germany is Europe's best-kept secret — most public universities charge almost zero tuition fees, making it the most affordable top-quality education destination.",
+    stats: [
+      { num: "~Zero", label: "Tuition Fees (Public)" },
+      { num: "35,000+", label: "Indian Students" },
+      { num: "18 Months", label: "Job Search Visa" },
+      { num: "Strong", label: "Engineering Hub" }
+    ],
+    benefits: [
+      { icon: "🆓", title: "Almost Free Education", text: "Most German public universities charge only a semester fee of €150-350 (~₹13,000-30,000). Tuition is nearly zero." },
+      { icon: "🔧", title: "Engineering Powerhouse", text: "Germany is home to BMW, Mercedes, Siemens, Bosch — best country for engineering and technical education." },
+      { icon: "🔍", title: "18-Month Job Search Visa", text: "After graduation, get an 18-month visa to stay in Germany and search for a job. Excellent for career building." },
+      { icon: "🇪🇺", title: "EU Work Rights", text: "A job in Germany gives you access to work across all EU countries — massive career flexibility." },
+      { icon: "💶", title: "Low Cost of Living", text: "Compared to UK/USA, Germany's cost of living is much lower — students can manage on ₹50,000-70,000/month." },
+      { icon: "🌍", title: "English Programs Available", text: "Hundreds of master's programs are taught fully in English — you don't need to know German to study here." }
+    ],
+    requirements: [
+      { icon: "📝", title: "IELTS/TOEFL", val: "6.0 – 6.5", note: "For English programs" },
+      { icon: "🇩🇪", title: "German (Optional)", val: "B1/B2 Level", note: "For German programs" },
+      { icon: "💵", title: "Blocked Account", val: "€11,208/year", note: "~₹10 Lakh required" },
+      { icon: "📋", title: "APS Certificate", val: "Required", note: "For Indian students" },
+      { icon: "🎓", title: "Motivation Letter", val: "Required", note: "Very important" },
+      { icon: "⏱️", title: "Visa Processing", val: "6-12 Weeks", note: "Student visa (national)" }
+    ],
+    universities: [
+      { rank: "#1 in Germany", name: "TU Munich (TUM)", loc: "Munich, Bavaria" },
+      { rank: "#2 in Germany", name: "LMU Munich", loc: "Munich, Bavaria" },
+      { rank: "Top Ranked", name: "Heidelberg University", loc: "Heidelberg" },
+      { rank: "Top Ranked", name: "RWTH Aachen", loc: "Aachen, NRW" },
+      { rank: "Top Ranked", name: "Humboldt University", loc: "Berlin" },
+      { rank: "Top Ranked", name: "KIT Karlsruhe", loc: "Karlsruhe" }
+    ],
+    costs: [
+      { icon: "📚", title: "Tuition Fees", val: "Nearly ₹0/year", note: "Public universities" },
+      { icon: "🏠", title: "Accommodation", val: "₹3-5 Lakh/year", note: "Student dorms available" },
+      { icon: "🍽️", title: "Food & Living", val: "₹2-3 Lakh/year", note: "Very affordable" },
+      { icon: "✈️", title: "Flight Cost", val: "₹40,000-65,000", note: "Return ticket" }
+    ],
+    ctaTitle: "Ready for Free Education in Germany?"
+  },
+  newzealand: {
+    name: "New Zealand", flag: "🇳🇿",
+    tag: "Safe & Student Friendly",
+    desc: "New Zealand is one of the safest countries in the world with stunning natural beauty, friendly people, and excellent education quality.",
+    stats: [
+      { num: "Safe #1", label: "Global Peace Index" },
+      { num: "3 Years", label: "Post-Study Work" },
+      { num: "25,000+", label: "Indian Students" },
+      { num: "PR Friendly", label: "Immigration Policy" }
+    ],
+    benefits: [
+      { icon: "🛡️", title: "Safest Country", text: "New Zealand consistently ranks as one of the safest and most peaceful countries — perfect for students living abroad alone." },
+      { icon: "🌿", title: "Beautiful Environment", text: "Stunning landscapes, clean air, and outdoor lifestyle make NZ one of the most liveable places on Earth." },
+      { icon: "💼", title: "3-Year Work Visa", text: "Post-study work visa allows graduates to work in NZ for up to 3 years after completing their degree." },
+      { icon: "👨‍👩‍👧", title: "Family Friendly", text: "Spouse can accompany on an open work visa — your family can work while you study together." },
+      { icon: "🎓", title: "Quality Education", text: "All 8 NZ universities are ranked in the world's top 3% — excellent quality across all subjects." },
+      { icon: "🤝", title: "Welcoming Culture", text: "New Zealanders (Kiwis) are known for being warm, friendly, and incredibly welcoming to international students." }
+    ],
+    requirements: [
+      { icon: "📝", title: "IELTS Score", val: "5.5 – 6.5", note: "Course dependent" },
+      { icon: "🎓", title: "Qualification", val: "12th / Graduation", note: "Depending on program" },
+      { icon: "💵", title: "Funds Required", val: "₹6-10 Lakh", note: "Bank statement proof" },
+      { icon: "📋", title: "SOP Required", val: "Required", note: "Statement of Purpose" },
+      { icon: "🩺", title: "Medical Test", val: "Required", note: "Chest X-ray" },
+      { icon: "⏱️", title: "Visa Processing", val: "4-8 Weeks", note: "Student visa" }
+    ],
+    universities: [
+      { rank: "#1 in NZ", name: "University of Auckland", loc: "Auckland" },
+      { rank: "#2 in NZ", name: "University of Otago", loc: "Dunedin" },
+      { rank: "Top Ranked", name: "Victoria Univ. Wellington", loc: "Wellington" },
+      { rank: "Top Ranked", name: "University of Canterbury", loc: "Christchurch" },
+      { rank: "Top Ranked", name: "Massey University", loc: "Palmerston North" },
+      { rank: "Top Ranked", name: "Lincoln University", loc: "Lincoln, Canterbury" }
+    ],
+    costs: [
+      { icon: "📚", title: "Tuition Fees", val: "₹8-18 Lakh/year", note: "Varies by program" },
+      { icon: "🏠", title: "Accommodation", val: "₹4-7 Lakh/year", note: "On/off campus" },
+      { icon: "🍽️", title: "Food & Living", val: "₹2-4 Lakh/year", note: "Approximate" },
+      { icon: "✈️", title: "Flight Cost", val: "₹50,000-90,000", note: "Return ticket" }
+    ],
+    ctaTitle: "Ready to Study in New Zealand?"
+  }
+};
+
+// Read country from URL
+const params = new URLSearchParams(window.location.search);
+const key = (params.get('country') || 'canada').toLowerCase().replace(/\s/g,'');
+const data = countries[key] || countries['canada'];
+
+// Populate page
+document.title = `Study in ${data.name} | Impact Overseas Dreams`;
+document.getElementById('hero-tag').textContent = data.tag;
+document.getElementById('hero-flag').textContent = data.flag;
+document.getElementById('hero-country').textContent = data.name;
+document.getElementById('hero-desc').textContent = data.desc;
+document.getElementById('benefits-title').textContent = `Top Benefits of Studying in ${data.name}`;
+document.getElementById('benefits-sub').textContent = `Discover why thousands of Indian students choose ${data.name} every year.`;
+document.getElementById('unis-title').textContent = `Top Universities in ${data.name}`;
+document.getElementById('unis-sub').textContent = `Some of the top universities where our students have been successfully placed.`;
+document.getElementById('cta-title').textContent = data.ctaTitle;
+
+// Quick Stats
+document.getElementById('quick-stats').innerHTML = data.stats.map(s => `
+  <div class="qs-box"><div class="qs-num">${s.num}</div><div class="qs-label">${s.label}</div></div>
+`).join('');
+
+// Benefits
+document.getElementById('benefits-grid').innerHTML = data.benefits.map(b => `
+  <div class="benefit-card">
+    <span class="benefit-icon">${b.icon}</span>
+    <div class="benefit-title">${b.title}</div>
+    <div class="benefit-text">${b.text}</div>
+  </div>
+`).join('');
+
+// Requirements
+document.getElementById('req-grid').innerHTML = data.requirements.map(r => `
+  <div class="req-card">
+    <span class="req-icon">${r.icon}</span>
+    <div class="req-title">${r.title}</div>
+    <div class="req-val">${r.val}</div>
+    <div class="req-note">${r.note}</div>
+  </div>
+`).join('');
+
+// Universities
+document.getElementById('unis-grid').innerHTML = data.universities.map(u => `
+  <div class="uni-card">
+    <div class="uni-rank">${u.rank}</div>
+    <div class="uni-name">${u.name}</div>
+    <div class="uni-loc">📍 ${u.loc}</div>
+  </div>
+`).join('');
+
+// Costs
+document.getElementById('cost-grid').innerHTML = data.costs.map(c => `
+  <div class="cost-card">
+    <span class="cost-icon">${c.icon}</span>
+    <div class="cost-title">${c.title}</div>
+    <div class="cost-val">${c.val}</div>
+    <div class="cost-note">${c.note}</div>
+  </div>
+`).join('');
+</script>
+
+</body>
+</html>
